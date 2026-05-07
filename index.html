@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Math – Linear Equations (Q1–20) | D/ashraf elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #f1f5f9;
+            padding: 24px 20px;
+            color: #0f2b3d;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 28px;
+        }
+        /* header */
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(105deg, #0a2f44, #1c5a7a, #2c7da0);
+            color: white;
+            padding: 28px 24px;
+            border-radius: 36px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+            text-align: center;
+            position: relative;
+        }
+        .main-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 6px;
+            opacity: 0.92;
+        }
+        .instructors {
+            background: rgba(0,0,0,0.25);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-top: 14px;
+            font-size: 0.9rem;
+        }
+        .timer-container {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 30px;
+            border-radius: 60px;
+            margin-top: 22px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .timer-container.warning { background: rgba(255,165,0,0.4); color: #ffeaaf; }
+        .timer-container.danger { background: rgba(200,50,50,0.5); color: #ffc9c9; animation: pulse 0.8s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        /* main exam card */
+        .exam-section {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            border-top: 6px solid #0a2f44;
+        }
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid #e2edf7;
+            padding-bottom: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .question {
+            margin-bottom: 42px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #e7edf4;
+        }
+        .question:last-child { border-bottom: none; }
+        .question-number {
+            display: inline-block;
+            background: #0a2f44;
+            color: white;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            text-align: center;
+            border-radius: 40px;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+        .question-text {
+            font-size: 1.05rem;
+            margin: 18px 0 16px;
+            line-height: 1.55;
+            background: #fafcff;
+            padding: 8px 0;
+        }
+        .math {
+            font-family: 'Courier New', 'Cambria Math', monospace;
+            background: #f2f6fc;
+            padding: 2px 8px;
+            border-radius: 14px;
+            display: inline-block;
+        }
+        .options {
+            margin-top: 18px;
+        }
+        .option {
+            background: white;
+            border: 2px solid #dce5ef;
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover {
+            background: #eef4fc;
+            border-color: #2c7da0;
+            transform: translateX(6px);
+        }
+        .option.selected {
+            background: #e0edf9;
+            border-color: #0a2f44;
+            font-weight: 600;
+        }
+        .option.correct {
+            background: #def0e5;
+            border-color: #2c6e49;
+        }
+        .option.incorrect {
+            background: #ffe6e5;
+            border-color: #b33;
+        }
+        .explanation {
+            margin-top: 18px;
+            background: #fff6e5;
+            padding: 14px 20px;
+            border-radius: 24px;
+            border-left: 5px solid #f4b942;
+            font-size: 0.92rem;
+        }
+        /* sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 32px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 24px;
+            height: fit-content;
+            border-top: 6px solid #0a2f44;
+        }
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+        }
+        .nav-btn {
+            background: white;
+            border: 2px solid #dce5ef;
+            border-radius: 18px;
+            padding: 10px 0;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .nav-btn.active {
+            background: #0a2f44;
+            color: white;
+            border-color: #0a2f44;
+        }
+        .nav-btn.answered {
+            background: #cfe2f0;
+            border-color: #2c7da0;
+        }
+        .control-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: 0.2s;
+        }
+        .submit-btn {
+            background: linear-gradient(95deg, #1e6f5c, #1b5a4a);
+            color: white;
+        }
+        .download-btn {
+            background: linear-gradient(95deg, #2c7da0, #1e5f7a);
+            color: white;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 10px;
+            margin: 20px 0;
+        }
+        .progress {
+            background: linear-gradient(90deg, #0a2f44, #2c7da0);
+            width: 0%;
+            height: 10px;
+            border-radius: 20px;
+        }
+        .score-display {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0a2f44;
+            margin: 12px 0;
+        }
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 36px;
+            color: #5c6f82;
+            border-top: 1px solid #cbdde9;
+            padding-top: 20px;
+        }
+        @media (max-width: 780px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .main-title { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title"><i class="fas fa-chalkboard-user"></i> D/ashraf elsaqa</div>
+        <div class="subtitle">SAT® Math – Linear Equations (Official Question Bank)</div>
+        <div class="instructors"><i class="fas fa-list-ol"></i> Questions 1–20 | Clear step‑by‑step</div>
+        <div class="timer-container" id="timerBox">
+            <i class="fas fa-hourglass-half"></i> <span id="timeDisplay">60:00</span>
+        </div>
+    </div>
+
+    <div class="exam-content">
+        <div class="exam-section">
+            <div class="section-title">
+                <h2><i class="fas fa-calculator"></i> Linear Equations in One Variable</h2>
+                <span id="answeredCounter">0/20 answered</span>
+            </div>
+            <div id="questionsArea"></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <h3><i class="fas fa-th"></i> Question Navigator</h3>
+        <div id="navGrid" class="question-nav"></div>
+        <button class="control-btn submit-btn" id="submitExamBtn"><i class="fas fa-check-double"></i> Submit & Review</button>
+        <button class="control-btn download-btn" id="downloadBtn" style="display: none;"><i class="fas fa-save"></i> Download Results</button>
+        <div class="progress-bar"><div class="progress" id="progressFill"></div></div>
+        <div class="score-display"><i class="fas fa-trophy"></i> Score: <span id="scoreSpan">0</span>/20</div>
+        <p id="feedbackMsg" style="font-size:0.85rem; margin-top:10px;">Complete the test to see your performance and detailed solutions.</p>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 SAT Math Prep | Instructor: D/ashraf elsaqa | Based on Digital SAT Linear Equations (first 20 MCQs)</p>
+        <p>All questions written in clear language – no confusing notation.</p>
+    </div>
+</div>
+
+<script>
+// ------------------------------------------------------------------
+// FIRST 20 MULTIPLE‑CHOICE QUESTIONS from the PDF (clean & readable)
+// Each object: id, text (with simple math), options array, correct index, explanation
+// ------------------------------------------------------------------
+const questionsData = [
+    { id: 1, text: `What value of p satisfies the equation 5p + 180 = 250?`,
+      options: ["14", "65", "86", "250"], correct: 0,
+      explanation: "Subtract 180: 5p = 70 → divide by 5 → p = 14." },
+    { id: 2, text: `John paid $165 for a microscope. He made a down payment of $37 plus p monthly payments of $16 each. Which equation represents this situation?`,
+      options: ["16p - 37 = 165", "37p - 16 = 165", "16p + 37 = 165", "37p + 16 = 165"], correct: 2,
+      explanation: "Total = monthly payments (16p) + down payment (37) → 16p + 37 = 165." },
+    { id: 3, text: `3x + 21 = 3x + k. The equation has infinitely many solutions. What is the value of k?`,
+      options: ["0", "21", "42", "7"], correct: 1,
+      explanation: "Subtract 3x from both sides → 21 = k. For infinitely many solutions, the constants must match: k = 21." },
+    { id: 4, text: `3(2x - 6) - 11 = 4(x - 3) + 6. If x is the solution, what is the value of x - 3?`,
+      options: ["2", "17/2", "15/2", "21/2"], correct: 1,
+      explanation: "Simplify left: 6x -18 -11 = 6x -29. Right: 4x -12 +6 = 4x -6 → 6x -29 = 4x -6 → 2x = 23 → x = 23/2 → x-3 = 23/2 - 6/2 = 17/2." },
+    { id: 5, text: `Alan drives 100 miles/week, car gets 25 mpg, gas $4/gal. He wants to reduce weekly gas cost by $5. Which equation finds how many fewer miles (m) to drive per week?`,
+      options: ["(25/4)m = 95", "(25/4)m = 5", "(4/25)m = 95", "(4/25)m = 5"], correct: 3,
+      explanation: "Cost per mile = $4/25. Saving $5 means (4/25)·m = 5." },
+    { id: 6, text: `A tree's height: 2n + 6 = 14 gives years n to reach 14 ft. What does the number 2 represent?`,
+      options: ["Years to double height", "Average feet grown per year", "Height at 1 year old", "Average years to grow 14 ft"], correct: 1,
+      explanation: "2n = total growth (in ft), n = years → 2 = average growth per year." },
+    { id: 7, text: `2x + 16 = a(x + 8). If the equation has infinitely many solutions, what is the value of a?`,
+      options: ["1", "2", "4", "8"], correct: 1,
+      explanation: "Rewrite as 2(x+8) = a(x+8). For infinitely many solutions, a must equal 2." },
+    { id: 8, text: `If π/8 = 5, what is the value of 8/π?`,
+      options: ["5", "1/5", "40", "1/40"], correct: 1,
+      explanation: "π/8 = 5 → π = 40 → 8/π = 8/40 = 1/5." },
+    { id: 9, text: `The perimeter of an isosceles triangle is 83 inches. Each congruent side is 24 inches. What is the length of the third side?`,
+      options: ["35", "24", "59", "83"], correct: 0,
+      explanation: "24 + 24 + x = 83 → 48 + x = 83 → x = 35." },
+    { id: 10, text: `(b - 2)x = 8. If the equation has no solution, what is the value of b?`,
+      options: ["2", "4", "6", "10"], correct: 0,
+      explanation: "No solution when coefficient of x is zero → b - 2 = 0 → b = 2." },
+    { id: 11, text: `How many solutions does 10(15x - 9) = -15(6 - 10x) have?`,
+      options: ["Exactly one", "Exactly two", "Infinitely many", "Zero"], correct: 2,
+      explanation: "Simplify: 150x - 90 = -90 + 150x → both sides identical → infinitely many." },
+    { id: 12, text: `(4x)/5 = 20. What is the value of x?`,
+      options: ["25", "24", "16", "15"], correct: 0,
+      explanation: "Multiply by 5: 4x = 100 → x = 25." },
+    { id: 13, text: `3(kx + 13) = (48/17)x + 36 has no solution. What is the value of k?`,
+      options: ["16/17", "48/17", "3", "36"], correct: 0,
+      explanation: "Divide by 3: kx + 13 = (16/17)x + 12. No solution → coefficients equal: k = 16/17." },
+    { id: 14, text: `Which equation is equivalent to 4x + 6 = 12?`,
+      options: ["2x + 4 = 6", "x + 3 = 3", "3x + 2 = 4", "2x + 3 = 6"], correct: 3,
+      explanation: "Divide original by 2 → 2x + 3 = 6." },
+    { id: 15, text: `One pound of grapes costs $2. At this rate, how many dollars will c pounds cost?`,
+      options: ["2c", "2 + c", "2/c", "c/2"], correct: 0,
+      explanation: "c pounds each at $2 → total = 2c dollars." },
+    { id: 16, text: `A principal used 25 flags (blue or yellow). 20 were blue. How many yellow flags?`,
+      options: ["5", "20", "25", "30"], correct: 0,
+      explanation: "Total − blue = 25 − 20 = 5 yellow." },
+    { id: 17, text: `8x = 88. What is the value of x?`,
+      options: ["11", "80", "96", "704"], correct: 0,
+      explanation: "Divide by 8 → x = 11." },
+    { id: 18, text: `A product costs $65 to make. Salesperson earns 20% commission on sales price $100. Profit = sales price − (cost + commission). If profit is $6,840, which equation gives number of units u?`,
+      options: ["(100(1-0.2)-65)u = 6840", "(100-65)(1-0.8)u = 6840", "0.8(100)-65u = 6840", "(0.2(100)+65)u = 6840"], correct: 0,
+      explanation: "After 20% commission, net per unit = 100×0.8 = $80; profit per unit = 80−65 = $15 → 15u = 6840, matches option A." },
+    { id: 19, text: `"3 more than 8 times a number x is equal to 83." Which equation represents this?`,
+      options: ["(3)(8)x = 83", "8x = 83 + 3", "3x + 8 = 83", "8x + 3 = 83"], correct: 3,
+      explanation: "8 times x → 8x, plus 3 → 8x + 3 = 83." },
+    { id: 20, text: `a(3 - x) - b = -1 - 2x. If the equation has infinitely many solutions, what are a and b?`,
+      options: ["a = 2, b = 1", "a = 2, b = 7", "a = -2, b = 5", "a = -2, b = -5"], correct: 1,
+      explanation: "Expand: 3a - b - ax = -1 - 2x → compare coefficients: -a = -2 → a = 2. Constant: 3a - b = -1 → 6 - b = -1 → b = 7." }
+];
+
+const examQuestions = questionsData; // 20 items
+
+// state
+let userAnswers = new Array(examQuestions.length).fill(null);
+let examSubmitted = false;
+let timeLeft = 60 * 60;   // 60 minutes
+let timerInterval = null;
+let currentIndex = 0;
+let startTime = new Date();
+
+// DOM elements
+const container = document.getElementById('questionsArea');
+const navGrid = document.getElementById('navGrid');
+const answeredSpan = document.getElementById('answeredCounter');
+const progressFill = document.getElementById('progressFill');
+const scoreSpan = document.getElementById('scoreSpan');
+const submitBtn = document.getElementById('submitExamBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const timeDisplay = document.getElementById('timeDisplay');
+const timerBox = document.getElementById('timerBox');
+const feedbackMsg = document.getElementById('feedbackMsg');
+
+function renderQuestions() {
+    container.innerHTML = '';
+    examQuestions.forEach((q, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.id = `q-${idx}`;
+        let optHtml = '';
+        q.options.forEach((opt, optIdx) => {
+            const isSelected = (userAnswers[idx] === optIdx);
+            const selectedClass = isSelected ? 'selected' : '';
+            optHtml += `<div class="option ${selectedClass}" data-qidx="${idx}" data-oidx="${optIdx}">
+                            ${String.fromCharCode(65+optIdx)}. ${opt}
+                        </div>`;
+        });
+        qDiv.innerHTML = `
+            <div class="question-header">
+                <span class="question-number">${q.id}</span>
+                <strong>Question ${q.id}</strong>
+            </div>
+            <div class="question-text">${q.text}</div>
+            <div class="options">${optHtml}</div>
+        `;
+        container.appendChild(qDiv);
+    });
+    // attach listeners
+    document.querySelectorAll('.option').forEach(el => {
+        el.addEventListener('click', (e) => {
+            if (examSubmitted) return;
+            const qIdx = parseInt(el.dataset.qidx);
+            const optIdx = parseInt(el.dataset.oidx);
+            userAnswers[qIdx] = optIdx;
+            // update UI inside this question
+            const parentDiv = document.getElementById(`q-${qIdx}`);
+            parentDiv.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            // update navigation style
+            const navBtns = document.querySelectorAll('.nav-btn');
+            if (navBtns[qIdx]) navBtns[qIdx].classList.add('answered');
+            updateStats();
+        });
+    });
+}
+
+function renderNav() {
+    navGrid.innerHTML = '';
+    examQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn';
+        if (idx === currentIndex) btn.classList.add('active');
+        if (userAnswers[idx] !== null) btn.classList.add('answered');
+        btn.textContent = q.id;
+        btn.addEventListener('click', () => goToQuestion(idx));
+        navGrid.appendChild(btn);
+    });
+}
+
+function goToQuestion(index) {
+    document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+    const target = document.getElementById(`q-${index}`);
+    if (target) target.style.display = 'block';
+    currentIndex = index;
+    document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+    });
+}
+
+function updateStats() {
+    const answered = userAnswers.filter(a => a !== null).length;
+    const total = examQuestions.length;
+    const percent = (answered / total) * 100;
+    progressFill.style.width = `${percent}%`;
+    answeredSpan.innerText = `${answered}/${total} answered`;
+    if (examSubmitted) {
+        let score = 0;
+        userAnswers.forEach((ans, idx) => { if (ans === examQuestions[idx].correct) score++; });
+        scoreSpan.innerText = score;
+        const percentScore = (score/total)*100;
+        let msg = `Score: ${score}/${total} (${percentScore.toFixed(1)}%). `;
+        if (percentScore >= 85) msg += "🏆 Excellent! Linear equation master.";
+        else if (percentScore >= 70) msg += "⭐ Very good, keep it up!";
+        else if (percentScore >= 55) msg += "📘 Good effort, review the explanations below.";
+        else msg += "📖 Review the rationales and try again.";
+        feedbackMsg.innerHTML = msg;
+        downloadBtn.style.display = 'block';
+    }
+}
+
+function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+        if (timeLeft <= 1) {
+            clearInterval(timerInterval);
+            submitExam();
+        } else {
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            timeDisplay.innerText = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            timerBox.classList.remove('warning','danger');
+            if (timeLeft < 20*60) timerBox.classList.add('warning');
+            if (timeLeft < 10*60) timerBox.classList.add('danger');
+        }
+    }, 1000);
+}
+
+function submitExam() {
+    if (examSubmitted) return;
+    clearInterval(timerInterval);
+    examSubmitted = true;
+    // mark correct/incorrect and append explanations
+    examQuestions.forEach((q, idx) => {
+        const qDiv = document.getElementById(`q-${idx}`);
+        const opts = qDiv.querySelectorAll('.option');
+        opts.forEach((opt, oidx) => {
+            if (oidx === q.correct) opt.classList.add('correct');
+            else if (userAnswers[idx] === oidx && userAnswers[idx] !== q.correct) opt.classList.add('incorrect');
+        });
+        if (!qDiv.querySelector('.explanation')) {
+            const explDiv = document.createElement('div');
+            explDiv.className = 'explanation';
+            explDiv.innerHTML = `<i class="fas fa-lightbulb"></i> <strong>Solution:</strong> ${q.explanation}`;
+            qDiv.appendChild(explDiv);
+        }
+    });
+    updateStats();
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+    submitBtn.style.background = '#1f5e7e';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function downloadResults() {
+    if (!examSubmitted) return;
+    let score = 0;
+    userAnswers.forEach((ans, idx) => { if (ans === examQuestions[idx].correct) score++; });
+    const endTime = new Date();
+    const takenSec = 60*60 - timeLeft;
+    const minutes = Math.floor(takenSec/60);
+    const seconds = takenSec%60;
+    let content = `SAT LINEAR EQUATIONS (Questions 1–20) – RESULTS\n`;
+    content += `================================================\n`;
+    content += `Instructor: D/ashraf elsaqa\n`;
+    content += `Started: ${startTime.toLocaleString()}\n`;
+    content += `Completed: ${endTime.toLocaleString()}\n`;
+    content += `Time taken: ${minutes}m ${seconds}s\n\n`;
+    content += `FINAL SCORE: ${score}/${examQuestions.length} (${(score/examQuestions.length*100).toFixed(1)}%)\n\n`;
+    content += `DETAILED SOLUTIONS:\n`;
+    content += `-------------------\n`;
+    examQuestions.forEach((q, idx) => {
+        const userChoice = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : 'Not answered';
+        content += `Q${q.id}: ${q.text}\n`;
+        content += `   Your answer: ${userChoice}\n`;
+        content += `   Correct answer: ${q.options[q.correct]}\n`;
+        content += `   Explanation: ${q.explanation}\n`;
+        content += `   Result: ${userAnswers[idx] === q.correct ? '✓ CORRECT' : '✗ INCORRECT'}\n---\n`;
+    });
+    const blob = new Blob([content], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `SAT_Linear_Q1-20_${endTime.toISOString().slice(0,10)}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function init() {
+    renderQuestions();
+    renderNav();
+    goToQuestion(0);
+    updateStats();
+    startTimer();
+    submitBtn.addEventListener('click', submitExam);
+    downloadBtn.addEventListener('click', downloadResults);
+}
+
+init();
+</script>
+</body>
+</html>
